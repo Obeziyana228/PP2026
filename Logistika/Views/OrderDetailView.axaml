@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.OrderDetailView"
+        Title="Детали заявки" Width="820" Height="680"
+        WindowStartupLocation="CenterOwner"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock x:Name="TxtOrderNumber" Text="Заявка" Classes="PageTitle"/>
+      <Button x:Name="BtnDecision" DockPanel.Dock="Right"
+              Content="🧠  Запустить DSS" Height="36"
+              Background="#9C27B0" Foreground="White" FontWeight="SemiBold"
+              CornerRadius="8" BorderThickness="0" Click="BtnDecision_Click"/>
+    </DockPanel>
+
+    <!-- Смена статуса -->
+    <Border DockPanel.Dock="Bottom" Background="White" CornerRadius="12"
+            Padding="14" Margin="0,12,0,0" BoxShadow="0 2 8 0 #9B8EC4">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock Text="Изменить статус:" VerticalAlignment="Center"
+                   FontWeight="SemiBold" Foreground="#5E35B1"/>
+        <ComboBox x:Name="CmbNewStatus" Width="150" Height="34">
+          <ComboBoxItem Content="new"/>
+          <ComboBoxItem Content="planned"/>
+          <ComboBoxItem Content="in_progress"/>
+          <ComboBoxItem Content="completed"/>
+          <ComboBoxItem Content="cancelled"/>
+        </ComboBox>
+        <TextBox x:Name="TxtStatusComment" Watermark="Комментарий..." Width="220" Height="34"/>
+        <Button x:Name="BtnChangeStatus" Content="✅  Применить" Height="34"
+                Classes="Success" Click="BtnChangeStatus_Click"/>
+        <TextBlock x:Name="TxtStatusError" Classes="ErrorText"
+                   VerticalAlignment="Center" IsVisible="False"/>
+      </StackPanel>
+    </Border>
+
+    <TabControl>
+
+      <TabItem Header="📄  Информация">
+        <ScrollViewer Padding="4">
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                Margin="8,12">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Клиент:"          Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtClient"      Grid.Row="0" Grid.Column="1" Margin="0,0,0,12"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Статус:"          Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtStatus"      Grid.Row="1" Grid.Column="1" Margin="0,0,0,12" FontWeight="SemiBold" Foreground="#6C3FC5"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Приоритет:"       Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtPriority"    Grid.Row="2" Grid.Column="1" Margin="0,0,0,12"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Откуда:"          Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtOrigin"      Grid.Row="3" Grid.Column="1" Margin="0,0,0,12"/>
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Куда:"            Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtDestination" Grid.Row="4" Grid.Column="1" Margin="0,0,0,12" TextWrapping="Wrap"/>
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Расстояние:"      Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtDistance"    Grid.Row="5" Grid.Column="1" Margin="0,0,0,12"/>
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="Груз:"            Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtCargo"       Grid.Row="6" Grid.Column="1" Margin="0,0,0,12"/>
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="ТС:"              Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtVehicle"     Grid.Row="7" Grid.Column="1" Margin="0,0,0,12"/>
+            <TextBlock Grid.Row="8" Grid.Column="0" Text="Стоимость:"       Classes="FormLabel" Margin="0,0,0,12"/>
+            <TextBlock x:Name="TxtCost"        Grid.Row="8" Grid.Column="1" Margin="0,0,0,12" FontWeight="Bold" Foreground="#6C3FC5"/>
+            <TextBlock Grid.Row="9" Grid.Column="0" Text="Примечания:"      Classes="FormLabel"/>
+            <TextBlock x:Name="TxtNotes"       Grid.Row="9" Grid.Column="1" TextWrapping="Wrap"/>
+          </Grid>
+        </ScrollViewer>
+      </TabItem>
+
+      <TabItem Header="🕐  История">
+        <DataGrid x:Name="GridHistory" AutoGenerateColumns="False" IsReadOnly="True">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Дата"          Binding="{Binding ChangedAt}"              Width="160"/>
+            <DataGridTextColumn Header="Старый статус" Binding="{Binding OldStatus}"              Width="130"/>
+            <DataGridTextColumn Header="Новый статус"  Binding="{Binding NewStatus}"              Width="130"/>
+            <DataGridTextColumn Header="Комментарий"   Binding="{Binding Comment}"                Width="*"/>
+            <DataGridTextColumn Header="Пользователь"  Binding="{Binding ChangedByUser.Username}" Width="130"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+      <TabItem Header="🧠  Решения DSS">
+        <DataGrid x:Name="GridDecisions" AutoGenerateColumns="False" IsReadOnly="True">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Дата"       Binding="{Binding CreatedAt}"              Width="160"/>
+            <DataGridTextColumn Header="ТС"         Binding="{Binding SelectedVehicle.Model}"  Width="*"/>
+            <DataGridTextColumn Header="Стоимость"  Binding="{Binding CalculatedCost}"         Width="120"/>
+            <DataGridTextColumn Header="Время (ч)"  Binding="{Binding EstimatedTimeHours}"     Width="100"/>
+            <DataGridTextColumn Header="Надёжность" Binding="{Binding ReliabilityScore}"       Width="100"/>
+            <DataGridTextColumn Header="Погода"     Binding="{Binding WeatherCondition}"       Width="90"/>
+            <DataGridTextColumn Header="Трафик"     Binding="{Binding TrafficCondition}"       Width="90"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+    </TabControl>
+  </DockPanel>
+</Window>

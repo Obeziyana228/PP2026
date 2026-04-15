@@ -1,0 +1,179 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Logistika.Views.DashboardView"
+        Title="Логистика DSS — Главная"
+        Width="1140" Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel>
+
+    <!-- ═══ САЙДБАР ═══ -->
+    <Border DockPanel.Dock="Left" Width="220">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Color="#3D1A78" Offset="0"/>
+          <GradientStop Color="#6C3FC5" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <DockPanel>
+        <!-- Логотип -->
+        <StackPanel DockPanel.Dock="Top" Margin="0,28,0,24" Spacing="4">
+          <TextBlock Text="🚛" FontSize="32" HorizontalAlignment="Center"/>
+          <TextBlock Text="ЛОГИСТИКА" FontSize="15" FontWeight="Bold"
+                     Foreground="White" HorizontalAlignment="Center" LetterSpacing="2"/>
+          <TextBlock Text="DSS" FontSize="11" Foreground="#B39DDB"
+                     HorizontalAlignment="Center" LetterSpacing="4"/>
+        </StackPanel>
+
+        <!-- Разделитель -->
+        <Border DockPanel.Dock="Top" Height="1" Background="#5A32A3" Margin="16,0,16,8"/>
+
+        <!-- Навигация -->
+        <StackPanel DockPanel.Dock="Top">
+          <Button x:Name="BtnNavDashboard" Classes="NavBtn NavBtnActive"
+                  Click="BtnNavDashboard_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="📊" FontSize="16"/>
+              <TextBlock Text="Дашборд" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavOrders" Classes="NavBtn" Click="BtnNavOrders_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="📋" FontSize="16"/>
+              <TextBlock Text="Заявки" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavClients" Classes="NavBtn" Click="BtnNavClients_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="👥" FontSize="16"/>
+              <TextBlock Text="Клиенты" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavVehicles" Classes="NavBtn" Click="BtnNavVehicles_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="🚚" FontSize="16"/>
+              <TextBlock Text="Автопарк" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavWarehouses" Classes="NavBtn" Click="BtnNavWarehouses_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="🏭" FontSize="16"/>
+              <TextBlock Text="Склады" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavDecision" Classes="NavBtn" Click="BtnNavDecision_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="🧠" FontSize="16"/>
+              <TextBlock Text="Планировщик" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavAnalytics" Classes="NavBtn" Click="BtnNavAnalytics_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="📈" FontSize="16"/>
+              <TextBlock Text="Аналитика" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="BtnNavSettings" Classes="NavBtn" Click="BtnNavSettings_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="⚙️" FontSize="16"/>
+              <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Выход внизу -->
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,16">
+          <Border Height="1" Background="#5A32A3" Margin="16,0,16,8"/>
+          <TextBlock x:Name="TxtCurrentUser" Foreground="#B39DDB" FontSize="11"
+                     HorizontalAlignment="Center" Margin="0,0,0,8" TextWrapping="Wrap"
+                     TextAlignment="Center"/>
+          <Button x:Name="BtnLogout" Classes="NavBtn" Click="BtnLogout_Click">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="🚪" FontSize="16"/>
+              <TextBlock Text="Выйти" Foreground="#FFCDD2" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+      </DockPanel>
+    </Border>
+
+    <!-- ═══ КОНТЕНТ ═══ -->
+    <ScrollViewer Background="#FAF5FF">
+      <StackPanel Margin="32,28">
+
+        <!-- Заголовок -->
+        <DockPanel Margin="0,0,0,24">
+          <TextBlock Text="Главная панель" Classes="PageTitle"/>
+          <TextBlock x:Name="TxtLastUpdate" DockPanel.Dock="Right"
+                     VerticalAlignment="Center" Foreground="#B39DDB" FontSize="11"/>
+        </DockPanel>
+
+        <!-- KPI карточки -->
+        <WrapPanel Orientation="Horizontal">
+
+          <Border Classes="KpiCard" Background="#EDE7F6">
+            <StackPanel>
+              <TextBlock Text="Заявок в месяце" Classes="KpiLabel"/>
+              <TextBlock x:Name="TxtTotalOrders" Text="—" Classes="KpiValue" Foreground="#6C3FC5"/>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="KpiCard" Background="#F3E5F5">
+            <StackPanel>
+              <TextBlock Text="Активных заявок" Classes="KpiLabel"/>
+              <TextBlock x:Name="TxtActiveOrders" Text="—" Classes="KpiValue" Foreground="#9C27B0"/>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="KpiCard" Background="#E8EAF6">
+            <StackPanel>
+              <TextBlock Text="Доступно ТС" Classes="KpiLabel"/>
+              <TextBlock x:Name="TxtAvailableVehicles" Text="—" Classes="KpiValue" Foreground="#3949AB"/>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="KpiCard" Background="#FCE4EC">
+            <StackPanel>
+              <TextBlock Text="Выручка (месяц)" Classes="KpiLabel"/>
+              <TextBlock x:Name="TxtRevenue" Text="—" Classes="KpiValue" Foreground="#AD1457"/>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="KpiCard" Background="#E8F5E9">
+            <StackPanel>
+              <TextBlock Text="Завершено" Classes="KpiLabel"/>
+              <TextBlock x:Name="TxtCompleted" Text="—" Classes="KpiValue" Foreground="#2E7D32"/>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="KpiCard" Background="#FFF8E1">
+            <StackPanel>
+              <TextBlock Text="Клиентов" Classes="KpiLabel"/>
+              <TextBlock x:Name="TxtTotalClients" Text="—" Classes="KpiValue" Foreground="#F57F17"/>
+            </StackPanel>
+          </Border>
+
+        </WrapPanel>
+
+        <!-- Быстрые действия -->
+        <TextBlock Text="Быстрые действия" FontSize="16" FontWeight="SemiBold"
+                   Foreground="#3D1A78" Margin="0,28,0,14"/>
+
+        <WrapPanel Orientation="Horizontal" >
+          <Button Content="➕  Новая заявка" Classes="Primary" Height="40"
+                  Margin="0,0,12,0" Click="BtnQuickOrder_Click"/>
+          <Button Content="🧠  Запустить DSS" Height="40" Margin="0,0,12,0"
+                  Background="#9C27B0" Foreground="White" FontWeight="SemiBold"
+                  CornerRadius="8" BorderThickness="0"
+                  Click="BtnQuickDecision_Click"/>
+          <Button Content="📈  Аналитика" Height="40" Classes="Secondary"
+                  Click="BtnNavAnalytics_Click"/>
+        </WrapPanel>
+
+      </StackPanel>
+    </ScrollViewer>
+
+  </DockPanel>
+</Window>

@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Logistika.Views.OrderCreateView"
+        Title="Новая заявка" Width="560" Height="640"
+        WindowStartupLocation="CenterOwner" CanResize="False"
+        Background="#FAF5FF">
+
+  <Border Margin="20" Background="White" CornerRadius="16" Padding="28"
+          BoxShadow="0 4 20 0 #9B8EC4">
+    <ScrollViewer>
+      <StackPanel Spacing="14">
+
+        <TextBlock Text="Создание заявки" FontSize="20" FontWeight="Bold"
+                   Foreground="#3D1A78" Margin="0,0,0,4"/>
+
+        <StackPanel Spacing="4">
+          <TextBlock Text="Клиент *" Classes="FormLabel"/>
+          <ComboBox x:Name="CmbClient" Height="36" HorizontalAlignment="Stretch"
+                    DisplayMemberBinding="{Binding Name}"/>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <TextBlock Text="Адрес доставки *" Classes="FormLabel"/>
+          <TextBox x:Name="TxtDestination" Watermark="г. Москва, ул. Примерная, д. 1" Height="36"/>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <TextBlock Text="Склад отправки" Classes="FormLabel"/>
+          <ComboBox x:Name="CmbOriginWarehouse" Height="36" HorizontalAlignment="Stretch"
+                    DisplayMemberBinding="{Binding Name}"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,12,*">
+          <StackPanel Grid.Column="0" Spacing="4">
+            <TextBlock Text="Вес груза (тонн) *" Classes="FormLabel"/>
+            <TextBox x:Name="TxtWeight" Watermark="5.5" Height="36"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <TextBlock Text="Объём (м³)" Classes="FormLabel"/>
+            <TextBox x:Name="TxtVolume" Watermark="12" Height="36"/>
+          </StackPanel>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,12,*">
+          <StackPanel Grid.Column="0" Spacing="4">
+            <TextBlock Text="Расстояние (км) *" Classes="FormLabel"/>
+            <TextBox x:Name="TxtDistance" Watermark="350" Height="36"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <TextBlock Text="Приоритет" Classes="FormLabel"/>
+            <ComboBox x:Name="CmbPriority" Height="36" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="low"/>
+              <ComboBoxItem Content="normal" IsSelected="True"/>
+              <ComboBoxItem Content="high"/>
+              <ComboBoxItem Content="urgent"/>
+            </ComboBox>
+          </StackPanel>
+        </Grid>
+
+        <StackPanel Spacing="4">
+          <TextBlock Text="Описание груза" Classes="FormLabel"/>
+          <TextBox x:Name="TxtCargoDesc" Watermark="Строительные материалы" Height="36"/>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <TextBlock Text="Плановая дата доставки *" Classes="FormLabel"/>
+          <DatePicker x:Name="DtpDelivery" Height="36"/>
+        </StackPanel>
+
+        <StackPanel Spacing="4">
+          <TextBlock Text="Примечания" Classes="FormLabel"/>
+          <TextBox x:Name="TxtNotes" Height="56" AcceptsReturn="True"/>
+        </StackPanel>
+
+        <TextBlock x:Name="TxtError" Classes="ErrorText" IsVisible="False"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,6,0,0">
+          <Button Content="Отмена" Classes="Secondary" Width="110" Height="38"
+                  Click="BtnCancel_Click"/>
+          <Button x:Name="BtnSave" Content="✅  Создать заявку" Classes="Primary"
+                  Width="150" Height="38" Click="BtnSave_Click"/>
+        </StackPanel>
+
+      </StackPanel>
+    </ScrollViewer>
+  </Border>
+</Window>

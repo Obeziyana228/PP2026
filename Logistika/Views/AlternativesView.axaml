@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.AlternativesView"
+        Title="Сравнение альтернатив" Width="1040" Height="560"
+        WindowStartupLocation="CenterOwner"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Сравнение вариантов" Classes="PageTitle"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="BtnExport"  Content="📥  Экспорт CSV" Height="36"
+                Classes="Secondary" Click="BtnExport_Click"/>
+        <Button x:Name="BtnReport"  Content="📄  Отчёт" Height="36"
+                Background="#9C27B0" Foreground="White" FontWeight="SemiBold"
+                CornerRadius="8" BorderThickness="0" Click="BtnReport_Click"/>
+        <Button x:Name="BtnApply"   Content="✅  Применить решение" Height="36"
+                Classes="Success" Click="BtnApply_Click"/>
+      </StackPanel>
+    </DockPanel>
+
+    <TextBlock x:Name="TxtError"   DockPanel.Dock="Bottom" Classes="ErrorText"
+               IsVisible="False" Margin="0,8,0,0"/>
+    <TextBlock x:Name="TxtSuccess" DockPanel.Dock="Bottom" Classes="SuccessText"
+               IsVisible="False" Margin="0,8,0,0"/>
+
+    <DataGrid x:Name="GridAlternatives" AutoGenerateColumns="False" IsReadOnly="True"
+              GridLinesVisibility="Horizontal" SelectionMode="Single">
+      <DataGrid.Columns>
+        <DataGridCheckBoxColumn Header="★"           Binding="{Binding IsRecommended}"    Width="44"/>
+        <DataGridTextColumn Header="ТС"              Binding="{Binding VehicleInfo}"      Width="*"/>
+        <DataGridTextColumn Header="Водитель"        Binding="{Binding DriverName}"       Width="150"/>
+        <DataGridTextColumn Header="Стоимость (руб)" Binding="{Binding TotalCost}"        Width="140"/>
+        <DataGridTextColumn Header="Время (ч)"       Binding="{Binding EstimatedTimeHours}" Width="90"/>
+        <DataGridTextColumn Header="Надёжность"      Binding="{Binding ReliabilityScore}" Width="100"/>
+        <DataGridTextColumn Header="Риск"            Binding="{Binding RiskLevel}"        Width="90"/>
+        <DataGridTextColumn Header="Коэф."           Binding="{Binding RiskCoefficient}"  Width="80"/>
+        <DataGridTextColumn Header="Топливо"         Binding="{Binding FuelCost}"         Width="90"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </DockPanel>
+</Window>

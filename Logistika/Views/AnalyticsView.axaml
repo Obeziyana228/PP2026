@@ -1,0 +1,119 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.AnalyticsView"
+        Title="Аналитика" Width="1040" Height="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Аналитика" Classes="PageTitle"/>
+      <Button DockPanel.Dock="Right" Content="🔄  Обновить" Height="36"
+              Classes="Secondary" Click="BtnRefresh_Click"/>
+    </DockPanel>
+
+    <TabControl>
+
+      <TabItem Header="📊  Заявки по месяцам">
+        <StackPanel Margin="12">
+          <TextBlock Text="Количество заявок по месяцам" FontSize="15"
+                     FontWeight="SemiBold" Foreground="#3D1A78" Margin="0,0,0,16"/>
+          <ScrollViewer HorizontalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="ChartOrders">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="10"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel HorizontalAlignment="Center" Width="64">
+                    <TextBlock Text="{Binding Value}" HorizontalAlignment="Center"
+                               FontWeight="Bold" Foreground="#6C3FC5" FontSize="13"/>
+                    <Border Width="48" Height="{Binding Value}" MinHeight="6"
+                            CornerRadius="4 4 0 0" Margin="8,2,8,0">
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                          <GradientStop Color="#9C27B0" Offset="0"/>
+                          <GradientStop Color="#6C3FC5" Offset="1"/>
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center"
+                               Foreground="#7B5EA7" TextWrapping="Wrap" TextAlignment="Center"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="💰  Выручка">
+        <StackPanel Margin="12">
+          <TextBlock Text="Выручка по месяцам (руб.)" FontSize="15"
+                     FontWeight="SemiBold" Foreground="#3D1A78" Margin="0,0,0,16"/>
+          <ScrollViewer HorizontalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="ChartRevenue">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="10"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel HorizontalAlignment="Center" Width="80">
+                    <TextBlock Text="{Binding Value}" HorizontalAlignment="Center"
+                               FontSize="10" Foreground="#6C3FC5"/>
+                    <Border Width="56" Height="40" MinHeight="6"
+                            CornerRadius="4 4 0 0" Margin="12,2,12,0">
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                          <GradientStop Color="#4CAF50" Offset="0"/>
+                          <GradientStop Color="#2E7D32" Offset="1"/>
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                    <TextBlock Text="{Binding Label}" FontSize="10"
+                               HorizontalAlignment="Center" Foreground="#7B5EA7"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="📋  Статусы заявок">
+        <StackPanel Margin="12">
+          <TextBlock Text="Распределение заявок по статусам" FontSize="15"
+                     FontWeight="SemiBold" Foreground="#3D1A78" Margin="0,0,0,12"/>
+          <DataGrid x:Name="GridStatusStats" AutoGenerateColumns="False"
+                    IsReadOnly="True" MaxHeight="300">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Статус"     Binding="{Binding Label}" Width="*"/>
+              <DataGridTextColumn Header="Количество" Binding="{Binding Value}" Width="140"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </StackPanel>
+      </TabItem>
+
+      <TabItem Header="🚚  Загрузка ТС">
+        <StackPanel Margin="12">
+          <TextBlock Text="Загрузка транспортных средств" FontSize="15"
+                     FontWeight="SemiBold" Foreground="#3D1A78" Margin="0,0,0,12"/>
+          <DataGrid x:Name="GridVehicleUtil" AutoGenerateColumns="False"
+                    IsReadOnly="True" MaxHeight="400">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Гос. номер"  Binding="{Binding Label}" Width="*"/>
+              <DataGridTextColumn Header="Загрузка (%)" Binding="{Binding Value}" Width="140"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </StackPanel>
+      </TabItem>
+
+    </TabControl>
+  </DockPanel>
+</Window>

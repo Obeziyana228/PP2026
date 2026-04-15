@@ -1,0 +1,96 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Logistika.Views.LoginView"
+        Title="Логистика DSS"
+        Width="440" Height="560"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Background="#FAF5FF">
+
+  <Grid>
+    <!-- Фоновый градиент сверху -->
+    <Border VerticalAlignment="Top" Height="180" CornerRadius="0 0 40 40">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#6C3FC5" Offset="0"/>
+          <GradientStop Color="#9C27B0" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+    </Border>
+
+    <StackPanel Margin="36">
+
+      <!-- Логотип -->
+      <StackPanel Spacing="4" Margin="0,16,0,32" HorizontalAlignment="Center">
+        <TextBlock Text="🚛" FontSize="40" HorizontalAlignment="Center"/>
+        <TextBlock Text="ЛОГИСТИКА DSS" FontSize="22" FontWeight="Bold"
+                   Foreground="White" HorizontalAlignment="Center" LetterSpacing="2"/>
+        <TextBlock Text="Система принятия решений" FontSize="12"
+                   Foreground="#D1C4E9" HorizontalAlignment="Center"/>
+      </StackPanel>
+
+      <!-- Карточка формы -->
+      <Border Background="White" CornerRadius="16" Padding="28"
+              BoxShadow="0 8 32 0 #9B8EC4">
+
+        <TabControl x:Name="TabControl" SelectionChanged="TabControl_SelectionChanged">
+
+          <TabItem Header="Вход">
+            <StackPanel Spacing="14" Margin="0,16,0,0">
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Логин" Classes="FormLabel"/>
+                <TextBox x:Name="TxtLoginUsername" Watermark="Введите логин" Height="38"/>
+              </StackPanel>
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Пароль" Classes="FormLabel"/>
+                <TextBox x:Name="TxtLoginPassword" Watermark="Введите пароль"
+                         PasswordChar="●" Height="38"/>
+              </StackPanel>
+
+              <TextBlock x:Name="TxtLoginError" Classes="ErrorText"
+                         IsVisible="False" Margin="0,2"/>
+
+              <Button x:Name="BtnLogin" Content="Войти" Height="42"
+                      Classes="Primary" HorizontalAlignment="Stretch"
+                      Click="BtnLogin_Click" Margin="0,4,0,0"/>
+            </StackPanel>
+          </TabItem>
+
+          <TabItem Header="Регистрация">
+            <StackPanel Spacing="14" Margin="0,16,0,0">
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Полное имя" Classes="FormLabel"/>
+                <TextBox x:Name="TxtRegFullName" Watermark="Иванов Иван Иванович" Height="38"/>
+              </StackPanel>
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Логин" Classes="FormLabel"/>
+                <TextBox x:Name="TxtRegUsername" Watermark="Придумайте логин" Height="38"/>
+              </StackPanel>
+
+              <StackPanel Spacing="4">
+                <TextBlock Text="Пароль" Classes="FormLabel"/>
+                <TextBox x:Name="TxtRegPassword" Watermark="Минимум 4 символа"
+                         PasswordChar="●" Height="38"/>
+              </StackPanel>
+
+              <TextBlock x:Name="TxtRegError" Classes="ErrorText"
+                         IsVisible="False" Margin="0,2"/>
+
+              <Button x:Name="BtnRegister" Content="Зарегистрироваться" Height="42"
+                      Classes="Primary" HorizontalAlignment="Stretch"
+                      Click="BtnRegister_Click" Margin="0,4,0,0"/>
+            </StackPanel>
+          </TabItem>
+
+        </TabControl>
+      </Border>
+
+      <TextBlock Text="v1.0.0 — Логистика DSS" HorizontalAlignment="Center"
+                 Foreground="#B39DDB" FontSize="11" Margin="0,20,0,0"/>
+    </StackPanel>
+  </Grid>
+</Window>

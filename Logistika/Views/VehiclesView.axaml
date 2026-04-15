@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.VehiclesView"
+        Title="Автопарк" Width="1060" Height="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Автопарк" Classes="PageTitle"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <ComboBox x:Name="CmbStatusFilter" Width="160" Height="36"
+                  SelectionChanged="CmbStatusFilter_SelectionChanged">
+          <ComboBoxItem Content="Все" IsSelected="True"/>
+          <ComboBoxItem Content="available"/>
+          <ComboBoxItem Content="on_route"/>
+          <ComboBoxItem Content="maintenance"/>
+        </ComboBox>
+        <Button x:Name="BtnAdd" Content="➕  Добавить ТС" Height="36"
+                Classes="Primary" Click="BtnAdd_Click"/>
+        <Button x:Name="BtnRefresh" Content="🔄" Height="36" Width="36"
+                Classes="Secondary" Click="BtnRefresh_Click"/>
+      </StackPanel>
+    </DockPanel>
+
+    <DataGrid x:Name="GridVehicles" AutoGenerateColumns="False" IsReadOnly="True"
+              GridLinesVisibility="Horizontal" SelectionMode="Single"
+              DoubleTapped="GridVehicles_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Гос. номер"           Binding="{Binding LicensePlate}"            Width="130"/>
+        <DataGridTextColumn Header="Модель"               Binding="{Binding Model}"                   Width="*"/>
+        <DataGridTextColumn Header="Тип"                  Binding="{Binding Type}"                    Width="110"/>
+        <DataGridTextColumn Header="Грузоподъёмность (т)" Binding="{Binding LoadCapacityTon}"         Width="160"/>
+        <DataGridTextColumn Header="Расход (л/100км)"     Binding="{Binding FuelConsumptionPer100Km}" Width="140"/>
+        <DataGridTextColumn Header="Тариф (руб/км)"       Binding="{Binding TariffPerKm}"             Width="130"/>
+        <DataGridTextColumn Header="Статус"               Binding="{Binding Status}"                  Width="110"/>
+        <DataGridTextColumn Header="Водитель"             Binding="{Binding Driver.FullName}"         Width="160"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </DockPanel>
+</Window>

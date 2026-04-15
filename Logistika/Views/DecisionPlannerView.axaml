@@ -1,0 +1,113 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Logistika.Views.DecisionPlannerView"
+        Title="Планировщик решений DSS" Width="700" Height="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#FAF5FF">
+
+  <Border Margin="24" Background="White" CornerRadius="16" Padding="28"
+          BoxShadow="0 4 20 0 #9B8EC4">
+    <StackPanel Spacing="16">
+
+      <!-- Заголовок -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="🧠  Планировщик решений" FontSize="22" FontWeight="Bold"
+                   Foreground="#3D1A78"/>
+        <TextBlock Text="Выберите заявку и задайте условия для расчёта оптимального варианта."
+                   Foreground="#7B5EA7" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+
+      <Border Height="1" Background="#E8D5FF"/>
+
+      <!-- Выбор заявки -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="Заявка *" Classes="FormLabel"/>
+        <ComboBox x:Name="CmbOrder" Height="38" HorizontalAlignment="Stretch"
+                  SelectionChanged="CmbOrder_SelectionChanged">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock>
+                <Run Text="{Binding OrderNumber}"/>
+                <Run Text=" — "/>
+                <Run Text="{Binding Client.Name}"/>
+                <Run Text="  |  "/>
+                <Run Text="{Binding DistanceKm}"/>
+                <Run Text=" км"/>
+              </TextBlock>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+
+      <!-- Инфо о заявке -->
+      <Border x:Name="PanelOrderInfo" Background="#EDE7F6" CornerRadius="10"
+              Padding="14" IsVisible="False">
+        <Grid ColumnDefinitions="*,*,*">
+          <StackPanel Grid.Column="0">
+            <TextBlock Text="Груз" Foreground="#7B5EA7" FontSize="11" FontWeight="SemiBold"/>
+            <TextBlock x:Name="TxtInfoCargo" FontWeight="Bold" Foreground="#3D1A78"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Расстояние" Foreground="#7B5EA7" FontSize="11" FontWeight="SemiBold"/>
+            <TextBlock x:Name="TxtInfoDistance" FontWeight="Bold" Foreground="#3D1A78"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Приоритет" Foreground="#7B5EA7" FontSize="11" FontWeight="SemiBold"/>
+            <TextBlock x:Name="TxtInfoPriority" FontWeight="Bold" Foreground="#3D1A78"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Условия -->
+      <Grid ColumnDefinitions="*,20,*">
+        <StackPanel Grid.Column="0" Spacing="6">
+          <TextBlock Text="Погодные условия" Classes="FormLabel"/>
+          <ComboBox x:Name="CmbWeather" Height="36" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="normal" IsSelected="True"/>
+            <ComboBoxItem Content="rain"/>
+            <ComboBoxItem Content="snow"/>
+            <ComboBoxItem Content="fog"/>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6">
+          <TextBlock Text="Загруженность дорог" Classes="FormLabel"/>
+          <ComboBox x:Name="CmbTraffic" Height="36" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="low"/>
+            <ComboBoxItem Content="medium" IsSelected="True"/>
+            <ComboBoxItem Content="heavy"/>
+          </ComboBox>
+        </StackPanel>
+      </Grid>
+
+      <!-- Прогресс -->
+      <ProgressBar x:Name="ProgressBar" IsIndeterminate="True" Height="4"
+                   IsVisible="False" Foreground="#6C3FC5"/>
+
+      <!-- Ошибка -->
+      <TextBlock x:Name="TxtError" Classes="ErrorText" IsVisible="False"/>
+
+      <!-- Результат -->
+      <Border x:Name="PanelResult" Background="#E8F5E9" CornerRadius="10"
+              Padding="14" IsVisible="False">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <TextBlock Text="✅" FontSize="22" VerticalAlignment="Center"/>
+          <TextBlock x:Name="TxtResult" VerticalAlignment="Center"
+                     TextWrapping="Wrap" Foreground="#2E7D32" FontWeight="SemiBold"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Кнопки -->
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button x:Name="BtnCancel" Content="⏹  Отмена" Classes="Secondary"
+                IsVisible="False" Height="38" Click="BtnCancelCalc_Click"/>
+        <Button x:Name="BtnCalculate" Content="▶  Рассчитать" Classes="Primary"
+                Height="38" Width="160" Click="BtnCalculate_Click"/>
+        <Button x:Name="BtnViewAlternatives" Content="📊  Альтернативы"
+                Height="38" Background="#9C27B0" Foreground="White"
+                FontWeight="SemiBold" CornerRadius="8" BorderThickness="0"
+                IsVisible="False" Click="BtnViewAlternatives_Click"/>
+      </StackPanel>
+
+    </StackPanel>
+  </Border>
+</Window>

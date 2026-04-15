@@ -1,0 +1,224 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Logistika.App"
+             RequestedThemeVariant="Light">
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+
+    <!-- ═══════════════════════════════════════════════
+         ГЛОБАЛЬНАЯ ЦВЕТОВАЯ ПАЛИТРА (фиолетовая тема)
+         ═══════════════════════════════════════════════ -->
+
+    <!-- Кнопки — основные -->
+    <Style Selector="Button.Primary">
+      <Setter Property="Background" Value="#6C3FC5"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="20,10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.Primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#5A32A3"/>
+    </Style>
+    <Style Selector="Button.Primary:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#4A2888"/>
+    </Style>
+
+    <!-- Кнопки — вторичные -->
+    <Style Selector="Button.Secondary">
+      <Setter Property="Background" Value="#EDE7F6"/>
+      <Setter Property="Foreground" Value="#6C3FC5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="20,10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.Secondary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D1C4E9"/>
+    </Style>
+
+    <!-- Кнопки — опасные (удалить, отмена) -->
+    <Style Selector="Button.Danger">
+      <Setter Property="Background" Value="#F3E5F5"/>
+      <Setter Property="Foreground" Value="#AD1457"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="20,10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <!-- Кнопки — успех (зелёный акцент) -->
+    <Style Selector="Button.Success">
+      <Setter Property="Background" Value="#4CAF50"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="20,10"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <!-- Навигационные кнопки в сайдбаре -->
+    <Style Selector="Button.NavBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#E8D5FF"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="20,13"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Margin" Value="0,1"/>
+      <Setter Property="CornerRadius" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.NavBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#5A32A3"/>
+    </Style>
+    <Style Selector="Button.NavBtnActive /template/ ContentPresenter">
+      <Setter Property="Background" Value="#4A2888"/>
+    </Style>
+    <Style Selector="Button.NavBtnActive">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- TextBox -->
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="BorderBrush" Value="#D1C4E9"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="#6C3FC5"/>
+    </Style>
+
+    <!-- ComboBox -->
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="BorderBrush" Value="#D1C4E9"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+    <!-- DataGrid -->
+    <Style Selector="DataGrid">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E8D5FF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="RowBackground" Value="White"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="#F0E6FF"/>
+      <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="#6C3FC5"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="#EDE7F6"/>
+    </Style>
+
+    <!-- TabControl -->
+    <Style Selector="TabControl">
+      <Setter Property="Background" Value="White"/>
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="16,10"/>
+      <Setter Property="Foreground" Value="#7B5EA7"/>
+    </Style>
+    <Style Selector="TabItem:selected">
+      <Setter Property="Foreground" Value="#6C3FC5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- KPI карточки -->
+    <Style Selector="Border.KpiCard">
+      <Setter Property="Width" Value="210"/>
+      <Setter Property="Height" Value="110"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="18"/>
+      <Setter Property="Margin" Value="0,0,16,16"/>
+      <Setter Property="BoxShadow" Value="0 2 8 0 #9B8EC4"/>
+    </Style>
+    <Style Selector="TextBlock.KpiLabel">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="#7B5EA7"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.KpiValue">
+      <Setter Property="FontSize" Value="30"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <!-- Заголовки страниц -->
+    <Style Selector="TextBlock.PageTitle">
+      <Setter Property="FontSize" Value="24"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="#3D1A78"/>
+    </Style>
+
+    <!-- Метки форм -->
+    <Style Selector="TextBlock.FormLabel">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#5E35B1"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+
+    <!-- Сообщения об ошибках -->
+    <Style Selector="TextBlock.ErrorText">
+      <Setter Property="Foreground" Value="#C62828"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- Сообщения об успехе -->
+    <Style Selector="TextBlock.SuccessText">
+      <Setter Property="Foreground" Value="#2E7D32"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <!-- Разделитель -->
+    <Style Selector="Separator">
+      <Setter Property="Background" Value="#E8D5FF"/>
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Margin" Value="0,8"/>
+    </Style>
+
+    <!-- ScrollViewer -->
+    <Style Selector="ScrollViewer">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+  </Application.Styles>
+
+  <Application.Resources>
+    <SolidColorBrush x:Key="PrimaryBrush"      Color="#6C3FC5"/>
+    <SolidColorBrush x:Key="PrimaryDarkBrush"  Color="#4A2888"/>
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="#EDE7F6"/>
+    <SolidColorBrush x:Key="AccentBrush"       Color="#9C27B0"/>
+    <SolidColorBrush x:Key="SurfaceBrush"      Color="#FAF5FF"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush"  Color="#3D1A78"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#7B5EA7"/>
+    <SolidColorBrush x:Key="SidebarBrush"      Color="#3D1A78"/>
+  </Application.Resources>
+
+</Application>

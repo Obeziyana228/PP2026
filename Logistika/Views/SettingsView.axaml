@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.SettingsView"
+        Title="Настройки" Width="820" Height="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <TextBlock DockPanel.Dock="Top" Text="Настройки" Classes="PageTitle"
+               Margin="0,0,0,20"/>
+
+    <TabControl>
+
+      <TabItem Header="🔌  База данных">
+        <Border Background="White" CornerRadius="12" Padding="24" Margin="0,8"
+                BoxShadow="0 2 12 0 #9B8EC4">
+          <StackPanel Spacing="14" MaxWidth="560">
+
+            <TextBlock Text="Строка подключения PostgreSQL" Classes="FormLabel"/>
+            <TextBox x:Name="TxtConnectionString" Height="38"
+                     FontFamily="Consolas,Courier New,monospace" FontSize="12"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button x:Name="BtnTestConnection" Content="🔌  Проверить подключение"
+                      Height="36" Classes="Secondary" Click="BtnTestConnection_Click"/>
+              <Button x:Name="BtnSaveConnection" Content="💾  Сохранить" Height="36"
+                      Classes="Primary" Click="BtnSaveConnection_Click"/>
+            </StackPanel>
+
+            <TextBlock x:Name="TxtConnectionResult" TextWrapping="Wrap"
+                       IsVisible="False" FontWeight="SemiBold"/>
+
+          </StackPanel>
+        </Border>
+      </TabItem>
+
+      <TabItem Header="⚖️  Коэффициенты рисков">
+        <DockPanel Margin="0,8">
+          <Border DockPanel.Dock="Bottom" Background="White" CornerRadius="10"
+                  Padding="12" Margin="0,10,0,0" BoxShadow="0 2 8 0 #9B8EC4">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button x:Name="BtnSaveRisk" Content="💾  Сохранить выбранный" Height="34"
+                      Classes="Primary" Click="BtnSaveRisk_Click"/>
+              <TextBlock x:Name="TxtRiskResult" VerticalAlignment="Center"
+                         IsVisible="False" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Border>
+
+          <DataGrid x:Name="GridRiskSettings" AutoGenerateColumns="False"
+                    GridLinesVisibility="Horizontal" SelectionMode="Single">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Ключ"       Binding="{Binding SettingKey}"  Width="200" IsReadOnly="True"/>
+              <DataGridTextColumn Header="Описание"   Binding="{Binding Description}" Width="*"   IsReadOnly="True"/>
+              <DataGridTextColumn Header="Категория"  Binding="{Binding Category}"    Width="110" IsReadOnly="True"/>
+              <DataGridTextColumn Header="Значение"   Binding="{Binding Value}"       Width="110"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+
+    </TabControl>
+  </DockPanel>
+</Window>

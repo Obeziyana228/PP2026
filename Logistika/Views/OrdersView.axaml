@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.OrdersView"
+        Title="Журнал заявок" Width="1140" Height="660"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Журнал заявок" Classes="PageTitle"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <TextBox x:Name="TxtSearch" Watermark="🔍  Поиск..." Width="210" Height="36"
+                 TextChanged="TxtSearch_TextChanged"/>
+        <ComboBox x:Name="CmbStatus" Width="150" Height="36"
+                  SelectionChanged="CmbStatus_SelectionChanged">
+          <ComboBoxItem Content="Все" IsSelected="True"/>
+          <ComboBoxItem Content="new"/>
+          <ComboBoxItem Content="planned"/>
+          <ComboBoxItem Content="in_progress"/>
+          <ComboBoxItem Content="completed"/>
+          <ComboBoxItem Content="cancelled"/>
+        </ComboBox>
+        <Button x:Name="BtnCreate" Content="➕  Новая заявка" Height="36"
+                Classes="Primary" Click="BtnCreate_Click"/>
+        <Button x:Name="BtnRefresh" Content="🔄" Height="36" Width="36"
+                Classes="Secondary" Click="BtnRefresh_Click"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Панель действий -->
+    <Border DockPanel.Dock="Bottom" Background="White" CornerRadius="10"
+            Padding="12,8" Margin="0,10,0,0" BoxShadow="0 2 8 0 #9B8EC4">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button x:Name="BtnDetail" Content="📄  Детали заявки" Height="34"
+                Classes="Secondary" Click="BtnDetail_Click"/>
+        <Button x:Name="BtnDecision" Content="🧠  Запустить DSS" Height="34"
+                Background="#9C27B0" Foreground="White" FontWeight="SemiBold"
+                CornerRadius="8" BorderThickness="0" Click="BtnDecision_Click"/>
+      </StackPanel>
+    </Border>
+
+    <DataGrid x:Name="GridOrders" AutoGenerateColumns="False" IsReadOnly="True"
+              GridLinesVisibility="Horizontal" SelectionMode="Single"
+              DoubleTapped="GridOrders_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Номер"          Binding="{Binding OrderNumber}"      Width="160"/>
+        <DataGridTextColumn Header="Клиент"         Binding="{Binding Client.Name}"      Width="*"/>
+        <DataGridTextColumn Header="Адрес доставки" Binding="{Binding DestinationAddress}" Width="200"/>
+        <DataGridTextColumn Header="Вес (т)"        Binding="{Binding CargoWeightTon}"   Width="80"/>
+        <DataGridTextColumn Header="Км"             Binding="{Binding DistanceKm}"       Width="80"/>
+        <DataGridTextColumn Header="Статус"         Binding="{Binding Status}"           Width="110"/>
+        <DataGridTextColumn Header="Приоритет"      Binding="{Binding Priority}"         Width="100"/>
+        <DataGridTextColumn Header="Стоимость"      Binding="{Binding TotalCost}"        Width="110"/>
+        <DataGridTextColumn Header="Создана"        Binding="{Binding CreatedAt}"        Width="140"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </DockPanel>
+</Window>

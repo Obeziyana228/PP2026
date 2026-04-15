@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.WarehousesView"
+        Title="Склады" Width="960" Height="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Склады" Classes="PageTitle"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="BtnAdd" Content="➕  Добавить склад" Height="36"
+                Classes="Primary" Click="BtnAdd_Click"/>
+        <Button x:Name="BtnRefresh" Content="🔄" Height="36" Width="36"
+                Classes="Secondary" Click="BtnRefresh_Click"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Встроенная форма редактирования -->
+    <Border DockPanel.Dock="Bottom" Background="White" CornerRadius="12"
+            Padding="16" Margin="0,12,0,0" x:Name="PanelEdit" IsVisible="False"
+            BoxShadow="0 2 12 0 #9B8EC4">
+      <Grid ColumnDefinitions="*,12,*,12,*,12,Auto" RowDefinitions="Auto,Auto,Auto">
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Название *" Classes="FormLabel"/>
+        <TextBox x:Name="TxtName" Grid.Row="1" Grid.Column="0" Height="34"/>
+
+        <TextBlock Grid.Row="0" Grid.Column="2" Text="Город" Classes="FormLabel"/>
+        <TextBox x:Name="TxtCity" Grid.Row="1" Grid.Column="2" Height="34"/>
+
+        <TextBlock Grid.Row="0" Grid.Column="4" Text="Адрес *" Classes="FormLabel"/>
+        <TextBox x:Name="TxtAddress" Grid.Row="1" Grid.Column="4" Height="34"/>
+
+        <StackPanel Grid.Row="1" Grid.Column="6" Orientation="Horizontal"
+                    Spacing="8" VerticalAlignment="Bottom">
+          <Button x:Name="BtnSave" Content="💾" Height="34" Width="40"
+                  Classes="Primary" Click="BtnSave_Click" ToolTip.Tip="Сохранить"/>
+          <Button Content="✕" Height="34" Width="34" Classes="Secondary"
+                  Click="BtnCancelEdit_Click"/>
+        </StackPanel>
+
+        <TextBlock x:Name="TxtError" Grid.Row="2" Grid.ColumnSpan="7"
+                   Classes="ErrorText" IsVisible="False" Margin="0,6,0,0"/>
+      </Grid>
+    </Border>
+
+    <DataGrid x:Name="GridWarehouses" AutoGenerateColumns="False" IsReadOnly="True"
+              GridLinesVisibility="Horizontal" SelectionMode="Single"
+              DoubleTapped="GridWarehouses_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Название"     Binding="{Binding Name}"         Width="*"/>
+        <DataGridTextColumn Header="Город"        Binding="{Binding City}"         Width="130"/>
+        <DataGridTextColumn Header="Адрес"        Binding="{Binding Address}"      Width="220"/>
+        <DataGridTextColumn Header="Ёмкость (м³)" Binding="{Binding CapacityM3}"  Width="120"/>
+        <DataGridTextColumn Header="Занято (м³)"  Binding="{Binding OccupiedM3}"  Width="120"/>
+        <DataGridTextColumn Header="Телефон"      Binding="{Binding ContactPhone}" Width="140"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </DockPanel>
+</Window>

@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Logistika.Views.DecisionReportView"
+        Title="Заключение DSS" Width="720" Height="640"
+        WindowStartupLocation="CenterOwner"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Заключение DSS" Classes="PageTitle"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="BtnExport" Content="📥  Экспорт CSV" Height="36"
+                Classes="Secondary" Click="BtnExport_Click"/>
+        <Button Content="✕  Закрыть" Height="36" Classes="Secondary"
+                Click="BtnClose_Click"/>
+      </StackPanel>
+    </DockPanel>
+
+    <Border Background="White" CornerRadius="12" Padding="4"
+            BoxShadow="0 2 12 0 #9B8EC4">
+      <ScrollViewer>
+        <TextBox x:Name="TxtReport" IsReadOnly="True" AcceptsReturn="True"
+                 FontFamily="Consolas,Courier New,monospace" FontSize="12"
+                 Background="White" BorderThickness="0" Padding="16"
+                 Foreground="#3D1A78"/>
+      </ScrollViewer>
+    </Border>
+
+  </DockPanel>
+</Window>

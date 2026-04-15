@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Logistika.Views.ClientEditView"
+        Title="Клиент" Width="480" Height="500"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False" Background="#FAF5FF">
+
+  <Border Margin="24" Background="White" CornerRadius="16" Padding="28"
+          BoxShadow="0 4 20 0 #9B8EC4">
+    <StackPanel Spacing="14">
+
+      <TextBlock x:Name="TxtTitle" Text="Новый клиент" FontSize="20"
+                 FontWeight="Bold" Foreground="#3D1A78" Margin="0,0,0,4"/>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Название организации *" Classes="FormLabel"/>
+        <TextBox x:Name="TxtName" Watermark="ООО Ромашка" Height="36"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Контактное лицо" Classes="FormLabel"/>
+        <TextBox x:Name="TxtContactPerson" Watermark="Иванов Иван Иванович" Height="36"/>
+      </StackPanel>
+
+      <Grid ColumnDefinitions="*,12,*">
+        <StackPanel Grid.Column="0" Spacing="4">
+          <TextBlock Text="Телефон *" Classes="FormLabel"/>
+          <TextBox x:Name="TxtPhone" Watermark="+7 (999) 123-45-67" Height="36"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="4">
+          <TextBlock Text="Email" Classes="FormLabel"/>
+          <TextBox x:Name="TxtEmail" Watermark="info@company.ru" Height="36"/>
+        </StackPanel>
+      </Grid>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="Адрес" Classes="FormLabel"/>
+        <TextBox x:Name="TxtAddress" Watermark="г. Москва, ул. Примерная, д. 1" Height="36"/>
+      </StackPanel>
+
+      <StackPanel Spacing="4">
+        <TextBlock Text="ИНН" Classes="FormLabel"/>
+        <TextBox x:Name="TxtInn" Watermark="1234567890" Height="36"/>
+      </StackPanel>
+
+      <TextBlock x:Name="TxtError" Classes="ErrorText" IsVisible="False"/>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,6,0,0">
+        <Button Content="Отмена" Classes="Secondary" Width="110" Height="38"
+                Click="BtnCancel_Click"/>
+        <Button x:Name="BtnSave" Content="💾  Сохранить" Classes="Primary"
+                Width="130" Height="38" Click="BtnSave_Click"/>
+      </StackPanel>
+
+    </StackPanel>
+  </Border>
+</Window>

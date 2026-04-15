@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="Logistika.Views.ClientsView"
+        Title="Клиенты" Width="960" Height="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#FAF5FF">
+
+  <DockPanel Margin="24,20">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <TextBlock Text="Клиенты" Classes="PageTitle"/>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <TextBox x:Name="TxtSearch" Watermark="🔍  Поиск..." Width="230" Height="36"
+                 TextChanged="TxtSearch_TextChanged"/>
+        <Button x:Name="BtnAdd" Content="➕  Добавить" Height="36"
+                Classes="Primary" Click="BtnAdd_Click"/>
+        <Button x:Name="BtnRefresh" Content="🔄" Height="36" Width="36"
+                Classes="Secondary" Click="BtnRefresh_Click" ToolTip.Tip="Обновить"/>
+      </StackPanel>
+    </DockPanel>
+
+    <Border DockPanel.Dock="Bottom" Height="1" Background="#E8D5FF" Margin="0,0,0,0"/>
+
+    <DataGrid x:Name="GridClients" AutoGenerateColumns="False" IsReadOnly="True"
+              GridLinesVisibility="Horizontal" SelectionMode="Single"
+              DoubleTapped="GridClients_DoubleTapped">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="ID"              Binding="{Binding Id}"            Width="60"/>
+        <DataGridTextColumn Header="Название"        Binding="{Binding Name}"          Width="*"/>
+        <DataGridTextColumn Header="Контактное лицо" Binding="{Binding ContactPerson}" Width="180"/>
+        <DataGridTextColumn Header="Телефон"         Binding="{Binding Phone}"         Width="150"/>
+        <DataGridTextColumn Header="Email"           Binding="{Binding Email}"         Width="180"/>
+        <DataGridTextColumn Header="ИНН"             Binding="{Binding Inn}"           Width="120"/>
+        <DataGridCheckBoxColumn Header="Активен"     Binding="{Binding IsActive}"      Width="80"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </DockPanel>
+</Window>
